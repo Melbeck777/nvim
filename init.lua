@@ -116,3 +116,4 @@ vim.g.termfeatures = termfeatures
 
 require("config.lazy")
 require("config.keymap")
+require("config.grep_in").setup()
