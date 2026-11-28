@@ -170,6 +170,14 @@ autocmd("FileType", {
     end,
 })
 
+-- 表コメント（config/table_comment.lua）: <leader>cr 行コメント / <leader>ce セルコメント
+autocmd("FileType", {
+    pattern = { "markdown" },
+    callback = function(args)
+        require("config.table_comment").attach(args.buf)
+    end,
+})
+
 local fn = vim.fn
 local function has_words_before()
     local line, col = unpack(api.nvim_win_get_cursor(0))
