@@ -120,6 +120,28 @@
 - nvim-colorizer.lua
 - nvim-autopairs
 
+### Markdown table
+
+- vim-table-mode（`\tm` でテーブルモード ON/OFF）
+  - ON の間だけ: `\tdd` 行削除 / `\tdc` 列削除 / `\tic`・`\tiC` 列挿入（右・左）/ `ci|`・`di|` セル変更・削除 / `[|` `]|` `{|` `}|` セル移動 / `\ts` 並べ替え
+  - `\tr` 整形（ON でなくても使える）
+- 表コメント（自作 `lua/config/table_comment.lua`、markdown のみ）
+  - `\cr` 行コメント: カーソル行の「コメント」列に書く（列が無ければ右端に追加）。既存コメントを編集でき、空で確定すると削除。列が全部空になったら列ごと消す
+  - `\ce` セルコメント: カーソルのあるセルの末尾に `（※コメント）` を付ける。空で確定すると削除
+  - コメント中の `|` は `\|` にエスケープされる。書き込み後は `:TableModeRealign` で整形
+
+### Keymap の確認
+
+- `:Telescope keymaps` で一覧をあいまい検索
+- `:nmap <Leader>` / `:verbose nmap \cr`（どこで定義されたかも出る）
+
+## Test
+
+```sh
+for f in spec/*_spec.lua; do nvim --headless -u NONE -l "$f" || exit 1; done
+nvim --headless +qa
+```
+
 ## ToDo
 
 - [x] Imporve the view of nvim-tree
