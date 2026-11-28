@@ -21,20 +21,23 @@ return {
         local app = vim.fn.stdpath("data") .. "/lazy/markdown-preview.nvim/app"
 
         local function run(cmd, args)
-            if vim.system then
-                local res = vim.system(vim.list_extend({ cmd }, args), { cwd = app }):wait()
-                return res.code == 0, res.stderr or ""
-            else
-                -- Neovim 0.9 フォールバック
-                local code = vim.fn.jobwait({ vim.fn.jobstart({ cmd, unpack(args) }, { cwd = app }) }, 600000)[1]
-                return code == 0, ""
+            -- コマンドが存在しなければ即失敗扱い（例外を防ぐ）
+            if vim.fn.executable(cmd) ~= 1 then
+                return false, cmd .. " not found"
             end
+            -- vim.system が無い/失敗しても落ちないよう pcall で包む
+            local ok, res = pcall(function()
+                return vim.system(vim.list_extend({ cmd }, args), { cwd = app }):wait()
+            end)
+            if not ok then
+                return false, tostring(res)
+            end
+            return res.code == 0, res.stderr or ""
         end
 
-        -- まず yarn
+        -- まず yarn、ダメなら npm にフォールバック
         local ok, err = run("yarn", { "install" })
         if not ok then
-            -- npm install にフォールバック
             ok, err = run("npm", { "install", "--no-audit", "--no-fund" })
         end
         if not ok then
