@@ -1,3 +1,5 @@
 *.json
 plugins.txt
 *test*
+
+tasks/
