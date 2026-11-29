@@ -18,6 +18,7 @@ docs/adr/             設計判断の記録
 | --- | --- |
 | config.grep_in | パス正規表現で絞ってから本文検索（:GrepIn / :GrepQf） |
 | config.table_comment | Markdown の表に行コメント・セルコメントを書く（ADR-0001, ADR-0002） |
+| config.root_path | 各ウィンドウの winbar に開いているディレクトリ名（getcwd の末尾）を出す。`nvim <dir>` 起動時はそこへ :cd。起動引数を oil より先に読むため init.lua で lazy より前に setup |
 
 ## Markdown の表示
 
