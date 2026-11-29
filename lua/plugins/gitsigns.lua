@@ -13,6 +13,10 @@ return {
 				changedelete = { text = "~" },
 			},
 			current_line_blame = false,
+			-- ]c / [c・<Space>gl・<Space>gm（docs/adr/0007）
+			on_attach = function(bufnr)
+				require("config.git_hunk").attach(bufnr)
+			end,
 		},
 	},
 	{

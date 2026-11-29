@@ -1,4 +1,4 @@
-,# Nvim
+# Nvim
 
 ## Strucutre of direcotry
 
@@ -61,7 +61,12 @@ Neovim の中で見る（docs/adr/0003, 0004）。
 ### Git
 
 - git-blame.nvim
-- gitsigns.nvim
+- gitsigns.nvim — 差分サインと、変更箇所（hunk）への移動（ADR-0007）
+  | キー | 動作 |
+  | --- | --- |
+  | `]c` / `[c` | 今のファイルの次 / 前の変更箇所へ（ステージ済みも含む）。diff 画面の中では Vim 標準の `]c` / `[c` |
+  | `<Space>gl` | リポジトリ全体の変更箇所を quickfix に一覧（`:cnext` / `:cprev` で順に移動） |
+  | `<Space>gm` | 比較対象を「既定（未コミットの変更）」↔「main（なければ master）」でトグル。PR 前にブランチで変えた所を見る用 |
 - diffview.nvim
 
 ### Completion
