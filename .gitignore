@@ -1,6 +1,7 @@
 *.json
 plugins.txt
 *test*
+!docs/testRule.md
 
 tasks/
 task/

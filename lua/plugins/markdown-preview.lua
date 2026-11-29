@@ -1,4 +1,6 @@
 -- plugins/markdown-preview.lua
+-- ブラウザでのプレビュー（予備）。普段は render-markdown.nvim のバッファ内描画を使う（docs/adr/0003）。
+-- 開くときは :MarkdownPreview。<leader>mp は render-markdown 側に譲った。
 return {
     "iamcco/markdown-preview.nvim",
     ft = { "markdown", "md", "markdown.mdx", "rmarkdown" },
@@ -46,7 +48,6 @@ return {
     end,
 
     keys = {
-        { "<leader>mp", "<cmd>MarkdownPreview<cr>",       desc = "Markdown Preview",        mode = "n" },
         { "<leader>ms", "<cmd>MarkdownPreviewStop<cr>",   desc = "Markdown Preview Stop",   mode = "n" },
         { "<leader>mt", "<cmd>MarkdownPreviewToggle<cr>", desc = "Markdown Preview Toggle", mode = "n" },
     },
