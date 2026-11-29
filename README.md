@@ -51,12 +51,32 @@ Neovim の中で見る（docs/adr/0003, 0004）。
   - `<leader>mw` : 折り返し（wrap）の ON / OFF。表が折り返されて崩れるときに OFF にする
 - snacks.nvim（image モジュールのみ） — 画像リンク（`![](assets/xxx.png)`）にカーソルを置くと浮動ウィンドウで画像を表示する
   - WezTerm では文章中への埋め込み表示はできない（浮動ウィンドウのみ）
-  - PNG 以外（jpg など）を表示するには ImageMagick が必要
-    ```shell
-    brew install imagemagick
-    ```
+  - PNG のみ表示する。ImageMagick は入れない方針（脆弱性の懸念、docs/adr/0004）なので、JPG など PNG 以外は表示されない
+  - snacks は PNG でも表示前に ImageMagick の `identify` を呼ぶため、画像の裏に「Image Conversion Failed … identify」というエラー文が出るが、画像に隠れて見えない（実害なし）
   - 状態の確認は `:checkhealth snacks`
 - markdown-preview.nvim — ブラウザでのプレビュー（予備）。`:MarkdownPreview` で開く（`<leader>ms` 停止 / `<leader>mt` 切り替え）
+
+### draw.io
+
+`.drawio` / `.drawio.svg` を開くと、XML ではなく図として表示する（自作 `lua/config/drawio.lua`、docs/adr/0005, 0006）。
+draw.io デスクトップの CLI で PNG に書き出し（`~/.cache/nvim/drawio/`）、snacks.nvim の image で表示する。
+
+- 必要なもの: draw.io デスクトップ（GPL v3。変更せずに使う限り商用でも無料）
+  ```shell
+  brew install --cask drawio
+  ```
+  - Windows / Linux は公式のインストーラで入れる（`C:\Program Files\draw.io\` などの既定の場所を探す）
+  - 見つからないときは警告を出して XML のまま開く
+- 図の表示中のキー
+  - `<leader>dx` : 図 / XML の切り替え（XML を編集するとき）
+  - `]p` / `[p` : 次 / 前のページ、`<leader>dp` : ページ名から選ぶ
+  - `<leader>de` : draw.io アプリで開いて編集。保存して Neovim に戻ると表示が更新される（`.drawio.png` でも使える）
+- ファイルが外から書き換えられたとき（Claude Code が XML を編集した等）
+  - Neovim: ビューアに戻る / Neovim の pane にフォーカスが戻ると書き出し直して表示を更新する
+  - draw.io アプリ: 変更を検知してステータスバーに通知が出る。クリックすると取り込む（自動では差し替わらない）
+- `.drawio.png` はただの PNG として snacks.nvim が表示する
+- 中身の無いページは「ページ N は空です」と文字で出す
+- ImageMagick は入れない（上の Markdown preview と同じ方針）。図の裏に snacks の identify のエラー文が出るが、図に隠れて見えない。空ページは画像を貼らないのでエラーも出ない
 
 ### Git
 
@@ -158,9 +178,20 @@ Neovim の中で見る（docs/adr/0003, 0004）。
 
 ## Test
 
+詳しくは docs/testRule.md。
+
 ```sh
-for f in spec/*_spec.lua; do nvim --headless -u NONE -l "$f" || exit 1; done
 nvim --headless +qa
+# 自作 Lua の純粋関数
+nvim --headless -u NONE -l spec/table_comment_spec.lua
+nvim --headless -u NONE -l spec/drawio_spec.lua
+nvim --headless -u NONE -l spec/git_hunk_spec.lua
+nvim --headless -u NONE -l spec/root_path_spec.lua
+# 設定一式を読んで確認
+nvim --headless "+luafile spec/markdown_preview_spec.lua"
+nvim --headless "+luafile spec/drawio_setup_spec.lua"
+nvim --headless "+luafile spec/git_hunk_setup_spec.lua"
+nvim --headless "+luafile spec/root_path_winbar_spec.lua"
 ```
 
 ## ToDo
