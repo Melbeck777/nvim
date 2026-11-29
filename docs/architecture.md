@@ -18,6 +18,7 @@ docs/adr/             設計判断の記録
 | --- | --- |
 | config.grep_in | パス正規表現で絞ってから本文検索（:GrepIn / :GrepQf） |
 | config.table_comment | Markdown の表に行コメント・セルコメントを書く（ADR-0001, ADR-0002） |
+| config.git_hunk | gitsigns の on_attach から呼ばれ、変更箇所への移動 `]c`/`[c`・全体一覧 `<Space>gl`・比較対象トグル `<Space>gm` を設定（ADR-0007） |
 
 ## Markdown の表示
 
