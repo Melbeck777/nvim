@@ -114,6 +114,8 @@ local termfeatures = vim.g.termfeatures or {}
 termfeatures.osc52 = true
 vim.g.termfeatures = termfeatures
 
+-- 起動引数を oil が書き換える前に読むため、プラグインより先に読み込む（lua/config/root_path.lua）
+require("config.root_path").setup()
 require("config.lazy")
 require("config.keymap")
 require("config.grep_in").setup()
