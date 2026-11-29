@@ -20,6 +20,7 @@ docs/adr/             設計判断の記録
 | config.table_comment | Markdown の表に行コメント・セルコメントを書く（ADR-0001, ADR-0002） |
 | config.git_hunk | gitsigns の on_attach から呼ばれ、変更箇所への移動 `]c`/`[c`・全体一覧 `<Space>gl`・比較対象トグル `<Space>gm` を設定（ADR-0007） |
 | config.root_path | 各ウィンドウの winbar に開いているディレクトリ名（getcwd の末尾）を出す。`nvim <dir>` 起動時はそこへ :cd。起動引数を oil より先に読むため init.lua で lazy より前に setup（ADR-0008） |
+| config.drawio | .drawio / .drawio.svg を draw.io デスクトップ CLI で PNG にし、snacks.nvim の image で図として表示（ADR-0005, ADR-0006）。図は元バッファではなく `drawio://` のスクラッチバッファに出す（snacks が貼ったバッファの行を消すため）。タブライン表示時に snacks が画像を 1 行上に置く問題を、ビューアに限って `render_fallback` をラップして補正している。また snacks はバッファがウィンドウから外れても端末の画像を消さないので、XML への切り替え時・BufWinLeave で placement を明示的に clean する |
 
 ## Markdown の表示
 
