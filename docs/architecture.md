@@ -18,3 +18,11 @@ docs/adr/             設計判断の記録
 | --- | --- |
 | config.grep_in | パス正規表現で絞ってから本文検索（:GrepIn / :GrepQf） |
 | config.table_comment | Markdown の表に行コメント・セルコメントを書く（ADR-0001, ADR-0002） |
+
+## Markdown の表示
+
+| プラグイン | 役割 |
+| --- | --- |
+| render-markdown.nvim | バッファ内で表（罫線・列揃え）・見出しなどを描画。`<leader>mp` で描画切り替え、`<leader>mw` で wrap 切り替え（ADR-0003） |
+| snacks.nvim（image のみ） | カーソル位置の画像リンクを浮動ウィンドウで表示（ADR-0004） |
+| markdown-preview.nvim | ブラウザでのプレビュー（予備。`:MarkdownPreview`） |

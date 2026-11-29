@@ -44,7 +44,19 @@
 
 ### Markdown preview
 
-- markdown-preview.nvim
+Neovim の中で見る（docs/adr/0003, 0004）。
+
+- render-markdown.nvim — 表（罫線・列揃え）・見出し・コードブロックをバッファ内で描画する
+  - `<leader>mp` : 描画の ON / OFF
+  - `<leader>mw` : 折り返し（wrap）の ON / OFF。表が折り返されて崩れるときに OFF にする
+- snacks.nvim（image モジュールのみ） — 画像リンク（`![](assets/xxx.png)`）にカーソルを置くと浮動ウィンドウで画像を表示する
+  - WezTerm では文章中への埋め込み表示はできない（浮動ウィンドウのみ）
+  - PNG 以外（jpg など）を表示するには ImageMagick が必要
+    ```shell
+    brew install imagemagick
+    ```
+  - 状態の確認は `:checkhealth snacks`
+- markdown-preview.nvim — ブラウザでのプレビュー（予備）。`:MarkdownPreview` で開く（`<leader>ms` 停止 / `<leader>mt` 切り替え）
 
 ### Git
 
