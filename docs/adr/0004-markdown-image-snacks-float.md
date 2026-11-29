@@ -19,14 +19,16 @@ WezTerm は kitty graphics protocol への対応が部分的で、Unicode プレ
 
 - inline 表示は WezTerm では snacks 側で自動的に無効になり、浮動ウィンドウ表示になる
 - 他の snacks モジュールは有効にしない
-- PNG はそのまま表示できる。JPG など PNG 以外は ImageMagick（`magick`）が要るので、必要になったら `brew install imagemagick` する（必須にはしない）
+- PNG は表示できる。ただし snacks は PNG でも表示前に必ず ImageMagick の `identify` を呼ぶため、ImageMagick なしでは画像の裏（バッファ）に「Image Conversion Failed / identify / No command available」のエラー文が出る（画像に隠れて実害なし）
+- **ImageMagick は入れない方針**（脆弱性の懸念。drawio タスク questions.md Q12、2026-11-29）。JPG など PNG 以外は表示しない
+- 訂正（2026-11-29）: 当初は「PNG は ImageMagick 不要。JPG などは必要になったら `brew install imagemagick` する」としていたが、上記のとおり identify が常に呼ばれることが drawio タスクの調査でわかったため訂正した
 
 ## 理由
 
 - WezTerm 安定版で動く見込みが一番高い（ドキュメント上 float は対応）
 - (b) は WezTerm がプレースホルダ非対応のため崩れやすい
 - (c) は別に開く手間があり、(a) で足りなければ検討する
-- img-clip.nvim の貼り付けは既定で PNG なので、ImageMagick なしでも主な用途は満たせる
+- img-clip.nvim の貼り付けは既定で PNG なので、ImageMagick なしでも主な用途は満たせる（identify のエラー文は画像に隠れる）
 
 ## 結果
 
