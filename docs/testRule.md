@@ -12,6 +12,7 @@ nvim --headless +qa     # 何も出力されず exit 0 なら OK
 
 ```sh
 nvim --headless -u NONE -l spec/table_comment_spec.lua
+nvim --headless -u NONE -l spec/drawio_spec.lua
 ```
 
 - `spec/<module>_spec.lua` に置く。`package.path` に `lua/` を足して `require("config.<module>")` を直接呼ぶ
@@ -21,20 +22,27 @@ nvim --headless -u NONE -l spec/table_comment_spec.lua
 
 ```sh
 nvim --headless "+luafile spec/markdown_preview_spec.lua"
+nvim --headless "+luafile spec/drawio_setup_spec.lua"
 ```
 
 - init.lua を読んだ状態で、ファイルを開いて遅延読み込みされるプラグイン・キーマップ・オプションを検証する
 - 失敗があれば `cq!` で exit 1
+- 外部コマンド（draw.io の CLI など）はモジュールの入口（`config.drawio` の `M.system` / `M.find_exe`）を差し替えてモックする
 
 ## worktree の設定で試す
 
 `~/.config/nvim` は本体のチェックアウトを指しているので、worktree の設定を試すときは `XDG_CONFIG_HOME` で差し替える
 （プラグインの置き場 `~/.local/share/nvim/lazy` は本体と共有）。
 
+差し替え先は**タスクごと**に、そのタスクのファイル置き場（`todo/project/neovim/<タスク名>/`）の下に作る。
+`/tmp/xdg` のような共有の場所にすると、並行して動いている別タスクがリンクを付け替えて、違う worktree の設定で開いてしまうため。
+
 ```sh
-mkdir -p /tmp/xdg && ln -sfn "$PWD" /tmp/xdg/nvim
-XDG_CONFIG_HOME=/tmp/xdg nvim --headless "+Lazy! install" +qa   # 新しく足したプラグインを入れる
-XDG_CONFIG_HOME=/tmp/xdg nvim --headless +qa
+T=~/Documents/private/todo/project/neovim/<タスク名>   # 例: .../neovim/drawio
+mkdir -p "$T/xdg" && ln -sfn "$PWD" "$T/xdg/nvim"      # worktree のルートで実行
+XDG_CONFIG_HOME="$T/xdg" nvim --headless "+Lazy! install" +qa   # 新しく足したプラグインを入れる
+XDG_CONFIG_HOME="$T/xdg" nvim --headless +qa
+XDG_CONFIG_HOME="$T/xdg" nvim <ファイル>                         # 目視確認
 ```
 
 ## 目視で確認するもの
