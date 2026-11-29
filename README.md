@@ -127,6 +127,10 @@ Neovim の中で見る（docs/adr/0003, 0004）。
 - tokyonight.nvim
 - bufferline.nvim
 - lualine.nvim
+- ルートディレクトリ名の表示（自作 `lua/config/root_path.lua`）
+  - 各ウィンドウの一番上（winbar、bufferline のすぐ下）に、開いているディレクトリ（`getcwd()`）の末尾の名前を出す（例 `nvim`、ホームは `~`）
+  - `nvim <ディレクトリ>` で起動すると、そのディレクトリへ `:cd` する（表示と Telescope・grep の起点がそろう）。`nvim .` は今までどおり
+  - `:cd` / `:lcd` に追従する。通常のファイルと oil（ファイル一覧）に出し、ターミナル・ヘルプ・フロートには出さない
 
 ### Other
 
