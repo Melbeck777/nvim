@@ -23,6 +23,7 @@ nvim --headless -u NONE -l spec/drawio_spec.lua
 ```sh
 nvim --headless "+luafile spec/markdown_preview_spec.lua"
 nvim --headless "+luafile spec/drawio_setup_spec.lua"
+nvim --headless "+luafile spec/table_cell_wrap_spec.lua"
 ```
 
 - init.lua を読んだ状態で、ファイルを開いて遅延読み込みされるプラグイン・キーマップ・オプションを検証する
