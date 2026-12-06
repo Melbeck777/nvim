@@ -44,11 +44,15 @@
 
 ### Markdown preview
 
-Neovim の中で見る（docs/adr/0003, 0004）。
+Neovim の中で見る（docs/adr/0003, 0004, 0011）。
 
 - render-markdown.nvim — 表（罫線・列揃え）・見出し・コードブロックをバッファ内で描画する
+  - ウィンドウより広い表は、長いセルをセルの中で折り返し、列の罫線を縦にそろえて描画する（`pipe_table.wrap`、docs/adr/0011）。ファイルの中身は変えない
+    - カーソルがある行は元の Markdown のテキストに戻り、その下の表示がずれる（render-markdown の仕様）
+    - 折り返しは空白の位置で行い、セルの幅より長い単語（URL など）は単語の途中で切る
+    - 1 列あたり数文字も取れないほど列が多い表だけは、従来どおり 1 行のまま描画する
   - `<leader>mp` : 描画の ON / OFF
-  - `<leader>mw` : 折り返し（wrap）の ON / OFF。表が折り返されて崩れるときに OFF にする
+  - `<leader>mw` : 折り返し（wrap）の ON / OFF。表以外の文章の折り返し用（表のセル内折り返しは wrap に関係なく働く）
 - snacks.nvim（image モジュールのみ） — 画像リンク（`![](assets/xxx.png)`）にカーソルを置くと浮動ウィンドウで画像を表示する
   - WezTerm では文章中への埋め込み表示はできない（浮動ウィンドウのみ）
   - PNG のみ表示する。ImageMagick は入れない方針（脆弱性の懸念、docs/adr/0004）なので、JPG など PNG 以外は表示されない
